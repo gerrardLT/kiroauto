@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>临时邮箱轮询监控</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">临时邮箱轮询监控</h1>
+            <p class="subtitle">实时监控API轮询状态</p>
+        </header>
+
+        <div class="control-panel">
+            <button id="startBtn" class="btn btn-primary">启动轮询</button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>停止轮询</button>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">未运行</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">总请求</div>
+                <div class="stat-value" id="totalCalls">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">成功</div>
+                <div class="stat-value success" id="successCalls">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">失败</div>
+                <div class="stat-value error" id="failedCalls">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">连续失败</div>
+                <div class="stat-value warning" id="consecutiveFailures">0</div>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h2 class="section-title">配置</h2>
+            <div class="config-grid">
+                <div class="config-item">
+                    <label for="intervalInput">轮询间隔(秒)</label>
+                    <input type="number" id="intervalInput" value="30" min="1" max="3600">
+                </div>
+                <div class="config-item">
+                    <label for="logLevelSelect">日志级别</label>
+                    <select id="logLevelSelect">
+                        <option value="0">DEBUG</option>
+                        <option value="1" selected>INFO</option>
+                        <option value="2">WARN</option>
+                        <option value="3">ERROR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="emails-section">
+            <h2 class="section-title">
+                最近创建的邮箱
+                <button id="loadAllBtn" class="btn-small">加载全部</button>
+                <button id="exportBtn" class="btn-small">导出数据</button>
+            </h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索邮箱地址...">
+                <button id="searchBtn" class="btn-small">搜索</button>
+            </div>
+            <div id="emailsList" class="emails-list">
+                <div class="empty-state">暂无数据</div>
+            </div>
+        </div>
+
+        <div class="logs-section">
+            <h2 class="section-title">日志</h2>
+            <div id="logsList" class="logs-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
